@@ -28,3 +28,6 @@ Earlier today I suggested the opposite ("interpolate only the clock heads"). Thi
 4. PI_clock_only stays within 5% of raw: squeezing only the clock heads doesn't rescue long context.
 5. short still beats every other arm (SurpriseClock found the extra past isn't used well).
 If 2 fails while 3 holds, clock heads don't need protecting here; if 2 and 3 both pass by similar amounts, protecting any heads helps and the effect isn't about clocks.
+
+## Pilot (1 text, T = 4096), before the full run; nothing changed afterwards
+Clock family: 30 heads. Loss: raw 9.49, PI 2.67, PI_except_clock **6.17**, PI_clock_only 8.82, PI_except_random 3.74–4.24, short 1.63. The main prediction (2) failed badly in the pilot: sparing the clock heads is much worse than squeezing everything, and worse than sparing random heads. The full run goes ahead as written.
