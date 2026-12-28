@@ -1,0 +1,55 @@
+self-check custom vs library eager, max rel logit diff 0.0
+4096 2022.01.21.477285v1.full.pdf {'PI': 2.667, 'clockwin': 1.645, 'randwin_0': 2.901, 'randwin_1': 2.739, 'randwin_2': 2.648, 'clockwin_sink': 2.102, 'clockwin64': 1.65, 'swa_all': 2.977, 'short': 1.63} 11s
+4096 2026.12.10.772944v1.full.pdf {'PI': 3.093, 'clockwin': 2.564, 'randwin_0': 3.446, 'randwin_1': 3.252, 'randwin_2': 3.173, 'clockwin_sink': 3.166, 'clockwin64': 2.6, 'swa_all': 4.182, 'short': 2.465} 22s
+4096 2026.emnlp_main.83.pdf.txt {'PI': 4.489, 'clockwin': 3.453, 'randwin_0': 4.868, 'randwin_1': 4.68, 'randwin_2': 4.621, 'clockwin_sink': 4.253, 'clockwin64': 3.498, 'swa_all': 5.496, 'short': 3.509} 32s
+4096 2310.15213v2.pdf.txt {'PI': 3.524, 'clockwin': 2.409, 'randwin_0': 3.944, 'randwin_1': 3.666, 'randwin_2': 3.651, 'clockwin_sink': 3.4, 'clockwin64': 2.436, 'swa_all': 4.149, 'short': 2.425} 43s
+4096 2406.02528v7__1_.pdf.txt {'PI': 3.035, 'clockwin': 2.268, 'randwin_0': 3.428, 'randwin_1': 3.168, 'randwin_2': 3.055, 'clockwin_sink': 2.884, 'clockwin64': 2.298, 'swa_all': 3.886, 'short': 2.129} 53s
+4096 2412.06769v4.pdf.txt {'PI': 3.134, 'clockwin': 2.523, 'randwin_0': 3.579, 'randwin_1': 3.309, 'randwin_2': 3.171, 'clockwin_sink': 3.256, 'clockwin64': 2.549, 'swa_all': 4.489, 'short': 2.678} 64s
+4096 2505.13763v2.pdf.txt {'PI': 3.105, 'clockwin': 2.491, 'randwin_0': 3.581, 'randwin_1': 3.321, 'randwin_2': 3.201, 'clockwin_sink': 3.38, 'clockwin64': 2.503, 'swa_all': 4.175, 'short': 2.406} 75s
+4096 2506.13771v1.pdf.txt {'PI': 3.724, 'clockwin': 2.167, 'randwin_0': 3.952, 'randwin_1': 3.799, 'randwin_2': 3.791, 'clockwin_sink': 2.959, 'clockwin64': 2.186, 'swa_all': 3.442, 'short': 2.033} 86s
+4096 2508.01916v3.pdf.txt {'PI': 3.389, 'clockwin': 2.841, 'randwin_0': 3.774, 'randwin_1': 3.539, 'randwin_2': 3.426, 'clockwin_sink': 3.507, 'clockwin64': 2.859, 'swa_all': 4.595, 'short': 2.816} 96s
+{
+ "mean_loss": {
+  "PI": 3.3510764439900718,
+  "clockwin": 2.4846507708231607,
+  "randwin_0": 3.7191574573516846,
+  "randwin_1": 3.496925618913439,
+  "randwin_2": 3.415233744515313,
+  "clockwin_sink": 3.211943679385715,
+  "clockwin64": 2.508778691291809,
+  "swa_all": 4.154630661010742,
+  "short": 2.4545154836442737,
+  "randwin_mean": 3.543772273593479
+ },
+ "clockwin_vs_PI_pct": -25.855144985450476,
+ "clockwin_vs_randwin_pct": -29.88683868493449,
+ "texts_clockwin_beats_PI": 9,
+ "part1_PI_mean": 3.351060496436225
+}
+6144 2022.01.21.477285v1.full.pdf {'PI': 4.192, 'clockwin': 2.539, 'randwin_0': 4.746, 'randwin_1': 4.314, 'randwin_2': 4.093, 'clockwin_sink': 2.986, 'clockwin64': 2.549, 'swa_all': 4.157, 'short': 2.49} 116s
+6144 2026.12.10.772944v1.full.pdf {'PI': 4.433, 'clockwin': 3.073, 'randwin_0': 5.078, 'randwin_1': 4.811, 'randwin_2': 4.473, 'clockwin_sink': 3.708, 'clockwin64': 3.078, 'swa_all': 5.238, 'short': 2.959} 135s
+6144 2026.emnlp_main.83.pdf.txt {'PI': 4.898, 'clockwin': 2.988, 'randwin_0': 5.187, 'randwin_1': 5.227, 'randwin_2': 5.021, 'clockwin_sink': 4.042, 'clockwin64': 3.017, 'swa_all': 4.718, 'short': 2.858} 155s
+6144 2310.15213v2.pdf.txt {'PI': 4.948, 'clockwin': 3.031, 'randwin_0': 5.207, 'randwin_1': 4.985, 'randwin_2': 4.934, 'clockwin_sink': 3.754, 'clockwin64': 3.05, 'swa_all': 4.745, 'short': 2.829} 175s
+6144 2406.02528v7__1_.pdf.txt {'PI': 4.082, 'clockwin': 2.236, 'randwin_0': 4.432, 'randwin_1': 4.381, 'randwin_2': 4.039, 'clockwin_sink': 2.871, 'clockwin64': 2.243, 'swa_all': 4.12, 'short': 2.09} 194s
+6144 2412.06769v4.pdf.txt {'PI': 4.683, 'clockwin': 3.143, 'randwin_0': 5.167, 'randwin_1': 4.804, 'randwin_2': 4.724, 'clockwin_sink': 4.04, 'clockwin64': 3.179, 'swa_all': 4.855, 'short': 2.923} 214s
+6144 2505.13763v2.pdf.txt {'PI': 4.906, 'clockwin': 2.888, 'randwin_0': 5.58, 'randwin_1': 5.121, 'randwin_2': 4.955, 'clockwin_sink': 3.943, 'clockwin64': 2.899, 'swa_all': 4.664, 'short': 2.723} 233s
+6144 2506.13771v1.pdf.txt {'PI': 4.371, 'clockwin': 2.491, 'randwin_0': 4.578, 'randwin_1': 4.476, 'randwin_2': 4.297, 'clockwin_sink': 3.254, 'clockwin64': 2.49, 'swa_all': 3.727, 'short': 2.277} 253s
+6144 2508.01916v3.pdf.txt {'PI': 4.577, 'clockwin': 3.091, 'randwin_0': 4.805, 'randwin_1': 4.712, 'randwin_2': 4.488, 'clockwin_sink': 3.781, 'clockwin64': 3.101, 'swa_all': 4.418, 'short': 2.957} 273s
+{
+ "mean_loss": {
+  "PI": 4.5654467476738825,
+  "clockwin": 2.8310290972391763,
+  "randwin_0": 4.975596639845106,
+  "randwin_1": 4.758965386284722,
+  "randwin_2": 4.5583577156066895,
+  "clockwin_sink": 3.597592141893175,
+  "clockwin64": 2.8449073102739124,
+  "swa_all": 4.515722592671712,
+  "short": 2.6783399846818714,
+  "randwin_mean": 4.76430658057884
+ },
+ "clockwin_vs_PI_pct": -37.99009705497935,
+ "clockwin_vs_randwin_pct": -40.578360158862395,
+ "texts_clockwin_beats_PI": 9,
+ "part1_PI_mean": 4.565449237823486
+}

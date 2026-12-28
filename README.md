@@ -41,3 +41,43 @@ Limits: one small model with partial rotary (8 frequencies per head); a crude in
 `python clock_interp.py` (about 35 minutes on CPU; needs EleutherAI/pythia-410m in the local Hugging Face cache and the SurpriseClock texts).
 
 MIT License.
+
+## Part 2: windowed clock heads (28 Dec 2026)
+
+**Give the clock heads back their real rotation, but let them look back at most 2,048 tokens, and PI stops hurting.**
+Predictions in [PREDICTIONS2.md](PREDICTIONS2.md), committed before any run. `python clock_window.py` (GPU, float32,
+about 5 minutes). Same model, texts, clock family and random sets as part 1. A custom attention function applies the
+per-head window; with no window it matches the library's attention exactly (relative difference 0.0), and the PI
+arm reproduces part 1 (3.351, 4.565).
+
+| Arm (mean loss, 9 texts) | T = 4,096 | T = 6,144 |
+|---|---|---|
+| PI (all heads squeezed) | 3.35 | 4.57 |
+| **clockwin**: clock heads real positions + window 2,048, rest PI | **2.48 (−26%, 9/9 texts)** | **2.83 (−38%, 9/9)** |
+| randwin: 30 random heads treated the same (3 draws) | 3.54 (+6%) | 4.76 (+4%) |
+| clockwin_sink: as clockwin, token 0 also visible | 3.21 | 3.60 |
+| clockwin64: window 64 | 2.51 | 2.84 |
+| swa_all: every head real positions + window 2,048, no PI | 4.15 | 4.52 |
+| short: last 2,048 tokens only | 2.45 | 2.68 |
+
+| Prediction | Outcome |
+|---|---|
+| 1. clockwin beats PI by ≥ 1% at both lengths, ≥ 7/9 texts (main) | **held**: −26% / −38%, 9/9 at both |
+| 2. clockwin beats the randwin mean by ≥ 1% | **held**: −30% / −41%, 9/9 texts against every draw |
+| 3. short beats every arm | held, narrowly over clockwin (1% / 5%); clockwin beats short on 3 of 9 texts at 4,096 |
+
+Exploratory, run after seeing the results (`results_window_explore.json`): clock heads squeezed **and** windowed
+give 3.38 / 4.59, no better than PI. Window 8 gives 2.56 / 2.89.
+
+Reading:
+- **Both halves are needed.** Real rotation without a window: 6.27 (part 1). Window without real rotation: 3.38,
+  same as PI. Real rotation inside a window: 2.48. The clock heads need their true local angles, and they can only
+  have them if they never see a distance outside training. This supports part 1's after-the-fact explanation.
+- **The clock heads only need a few tokens.** Windows of 2,048, 64 and 8 give 2.48, 2.51 and 2.56.
+- **Keeping token 0 visible hurts** (2.48 → 3.21): an attention sink at an unseen distance is itself an unseen
+  distance. The windowed clock heads don't need a sink.
+- **It is specific to clock heads.** The same treatment on 30 layer-matched random heads makes things worse than PI.
+- **What it does not show.** Windowed clock heads remove most of PI's damage, but they don't yet make the extra
+  context useful: dropping the far past (short) is still about as good on average. One small model (410m, partial
+  rotary), plain PI, 9 texts. Whether it improves YaRN or NTK scaling, or helps a model that does use long context,
+  is untested.

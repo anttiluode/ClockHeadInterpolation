@@ -1,0 +1,2 @@
+4096 {'clockPIwin': 3.383, 'clockwin8': 2.562}
+6144 {'clockPIwin': 4.587, 'clockwin8': 2.892}
